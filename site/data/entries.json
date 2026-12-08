@@ -147,6 +147,53 @@
         "The page is taken verbatim from the single ```html block in its answer.",
         "Runs fully offline on a mid-range gaming PC; generation speed is limited because most expert weights sit in system RAM."
       ]
+    },
+    {
+      "id": "qwen4-35b-a3b-xhigh",
+      "title": "Qwen4-35B-A3B · xhigh",
+      "maker": "Alibaba (Qwen)",
+      "date": "2026-12-08",
+      "page": "entries/qwen4-35b-a3b-xhigh/index.html",
+      "variants": [],
+      "conditions": {
+        "Where it runs": "Local, offline",
+        "Interface": "llama-server from llama.cpp b13077 (CUDA 13.5)",
+        "Model": "Qwen4-35B-A3B, 35B total / 3B active MoE, plus an n-gram Engram table",
+        "Quantization": "UD-Q4_K_XL GGUF, Unsloth (24.7 GB of weights + 11.5 GB Engram)",
+        "Hardware": "RTX 5070 12 GB + 64 GB RAM, Windows 11; experts in RAM with a 5,000 MiB GPU cache, Engram read from SSD on demand, MTP drafting 2 tokens",
+        "Context window": "64K tokens",
+        "Reasoning effort": "xhigh (the highest of its four levels: xhigh, high, low, off)",
+        "Strategy": "One shot: the open prompt, one request"
+      },
+      "metrics": {
+        "requests": 1,
+        "totalSeconds": 1148,
+        "generatedTokens": 8481,
+        "generatedTokensNote": "Reasoning included (12,648 characters of it)",
+        "tokensPerSecond": 7.4,
+        "lines": 336,
+        "failedAttempts": 0
+      },
+      "steps": [
+        {
+          "name": "One shot",
+          "prompt": "base-prompt.txt",
+          "answer": "entries/qwen4-35b-a3b-xhigh/answer.md",
+          "reasoning": "entries/qwen4-35b-a3b-xhigh/reasoning.txt",
+          "seconds": 1148,
+          "tokens": 8481,
+          "tokensPerSecond": 7.4,
+          "finish": "stop"
+        }
+      ],
+      "notes": [
+        "Planned at length before writing: the palette, a starfield, every section and its cards, a rainbow divider, reduced-motion support and a joke for the footer.",
+        "Built “Unicornia”: a night sky with twinkling stars and sparkles on every click, a glowing unicorn over a gradient title, the legend, six fun facts, a field guide to four kinds of unicorn (Karkadann, Monoceros, Qilin, Alicorn) and a Magic Oracle that hands out blessings, with sections fading in as you scroll.",
+        "The facts hold up (Greek accounts from about 400 BC, Scotland's national animal with the right flag this time, narwhal tusks sold as unicorn horn); the one slip is calling the two famous sets of tapestries, of six and seven pieces, “two medieval unicorn tapestries”.",
+        "The page is taken verbatim from the single ```html block in its answer.",
+        "It decoded at 7.4 tokens/s: another agent was rendering images on the same CPU, which holds the experts, during the run. Earlier the same setup reached 25.4 tokens/s at effort high, where it barely reasoned and wrote a 288-line pastel page in 115 s.",
+        "LM Studio's runtime 2.82.0 could not load the model (unknown “qwen4” pre-tokenizer), so it ran on llama.cpp b13077."
+      ]
     }
   ]
 }
