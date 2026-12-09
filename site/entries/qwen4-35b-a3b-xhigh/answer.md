@@ -1,25 +1,24 @@
-# Unicornia 🦄
+I'll create a magical unicorn website for you!
 
-Here's a complete, self-contained unicorn website — save it as `index.html` and open it in any browser. It includes animated sparkles, a twinkling starfield, magic facts, mythical unicorn lore, and an interactive "Magic Oracle":
-
+**unicorn-website.html**
 ```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Unicornia — the most magical corner of the internet. All things unicorns: lore, facts, and magic.">
-<title>Unicornia 🦄 | The Most Magical Corner of the Internet</title>
+<title>Unicornia — All Things Unicorns 🦄</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg1: #150726;
-    --bg2: #2d1b4e;
-    --purple: #9d4edd;
     --pink: #ff6ec7;
-    --lavender: #c77dff;
-    --sky: #7de2ff;
-    --gold: #ffd700;
-    --text: #f3eaff;
+    --purple: #a78bfa;
+    --blue: #7dd3fc;
+    --mint: #6ee7b7;
+    --yellow: #fde047;
+    --peach: #fdba74;
+    --dark: #3b2d5e;
+    --bg: #fdf7ff;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -27,326 +26,427 @@ Here's a complete, self-contained unicorn website — save it as `index.html` an
   html { scroll-behavior: smooth; }
 
   body {
-    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-    color: var(--text);
-    background: linear-gradient(160deg, var(--bg1), var(--bg2) 60%, #3d1f63);
-    min-height: 100vh;
+    font-family: 'Quicksand', sans-serif;
+    background: var(--bg);
+    color: var(--dark);
     overflow-x: hidden;
   }
 
-  /* ---------- Starfield ---------- */
-  .stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
-  .stars span {
-    position: absolute;
-    width: var(--size, 2px);
-    height: var(--size, 2px);
-    background: #fff;
-    border-radius: 50%;
-    animation: twinkle 3s infinite ease-in-out;
-  }
-  @keyframes twinkle {
-    0%, 100% { opacity: 0.15; }
-    50% { opacity: 0.9; }
-  }
+  h1, h2, h3 { font-family: 'Baloo 2', cursive; }
 
   /* ---------- Nav ---------- */
   nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    display: flex; align-items: center; justify-content: space-between;
-    flex-wrap: wrap; gap: 0.5rem;
-    padding: 0.8rem 1.5rem;
-    background: rgba(21, 7, 38, 0.75);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 6vw;
+    background: rgba(253, 247, 255, 0.85);
     backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(199, 125, 255, 0.25);
+    border-bottom: 2px solid #f3e8ff;
   }
-  .logo { font-size: 1.4rem; font-weight: 800; letter-spacing: 1px; }
-  .logo span {
-    background: linear-gradient(90deg, var(--pink), var(--lavender), var(--sky));
-    -webkit-background-clip: text; background-clip: text; color: transparent;
+
+  .logo {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.6rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, var(--pink), var(--purple), var(--blue));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-decoration: none;
   }
-  nav ul { display: flex; gap: 1.2rem; list-style: none; flex-wrap: wrap; }
-  nav a { color: var(--text); text-decoration: none; font-weight: 600; transition: color .25s; }
+
+  nav ul {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  nav a {
+    text-decoration: none;
+    color: var(--dark);
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+
   nav a:hover { color: var(--pink); }
 
   /* ---------- Hero ---------- */
   .hero {
-    position: relative; z-index: 1;
-    min-height: 100vh;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    text-align: center; padding: 6rem 1.5rem 3rem;
+    position: relative;
+    text-align: center;
+    padding: 7rem 6vw 8rem;
+    background: linear-gradient(160deg, #fdf2ff 0%, #ede9fe 40%, #e0f2fe 100%);
+    overflow: hidden;
   }
-  .hero-unicorn {
-    font-size: clamp(5rem, 14vw, 9rem);
-    filter: drop-shadow(0 0 25px rgba(255, 110, 199, 0.8));
-    animation: float 4s ease-in-out infinite;
+
+  .hero h1 {
+    font-size: clamp(2.8rem, 7vw, 5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 1.2rem;
   }
-  @keyframes float {
-    0%, 100% { transform: translateY(0) rotate(-3deg); }
-    50% { transform: translateY(-22px) rotate(3deg); }
-  }
-  h1 {
-    font-size: clamp(2.6rem, 8vw, 5rem);
-    font-weight: 900; letter-spacing: 2px; margin: 0.5rem 0;
-    background: linear-gradient(90deg, var(--pink), var(--lavender), var(--sky), var(--pink));
+
+  .rainbow-text {
+    background: linear-gradient(90deg, var(--pink), var(--yellow), var(--mint), var(--blue), var(--purple));
     background-size: 300% auto;
-    -webkit-background-clip: text; background-clip: text; color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
     animation: shimmer 6s linear infinite;
   }
-  @keyframes shimmer { to { background-position: 300% center; } }
-  .tagline { font-size: 1.25rem; color: var(--lavender); max-width: 600px; margin-bottom: 2rem; }
+
+  @keyframes shimmer {
+    to { background-position: 300% center; }
+  }
+
+  .hero p {
+    font-size: 1.25rem;
+    max-width: 560px;
+    margin: 0 auto 2.5rem;
+    color: #5b4a86;
+  }
+
+  .hero-emoji {
+    font-size: clamp(4rem, 10vw, 7rem);
+    display: inline-block;
+    animation: float 4s ease-in-out infinite;
+    margin-bottom: 1rem;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-4deg); }
+    50% { transform: translateY(-18px) rotate(4deg); }
+  }
 
   .btn {
-    display: inline-block; margin: 0.4rem; padding: 0.85rem 2rem;
-    border-radius: 999px; font-weight: 700; font-size: 1rem;
-    text-decoration: none; color: #fff; cursor: pointer; border: none;
-    background: linear-gradient(90deg, var(--purple), var(--pink));
-    box-shadow: 0 4px 20px rgba(157, 78, 221, 0.5);
-    transition: transform .2s, box-shadow .2s;
+    display: inline-block;
+    padding: 0.9rem 2.2rem;
+    border-radius: 999px;
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+    border: none;
   }
-  .btn:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 8px 28px rgba(255, 110, 199, 0.6); }
-  .btn-alt { background: linear-gradient(90deg, #1982c4, #06d6a0); }
+
+  .btn-primary {
+    background: linear-gradient(90deg, var(--pink), var(--purple));
+    color: white;
+    box-shadow: 0 6px 20px rgba(167, 139, 250, 0.4);
+  }
+
+  .btn-primary:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 10px 28px rgba(255, 110, 199, 0.45); }
+
+  .btn-secondary {
+    background: white;
+    color: var(--purple);
+    border: 2px solid var(--purple);
+    margin-left: 1rem;
+  }
+
+  .btn-secondary:hover { transform: translateY(-3px); background: #f5f0ff; }
+
+  /* Sparkles */
+  .sparkle {
+    position: absolute;
+    pointer-events: none;
+    animation: twinkle 2.5s ease-in-out infinite;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.1; transform: scale(0.6); }
+    50% { opacity: 1; transform: scale(1.2); }
+  }
 
   /* ---------- Sections ---------- */
-  section { position: relative; z-index: 1; padding: 5rem 1.5rem; max-width: 1100px; margin: 0 auto; }
-  h2 {
-    text-align: center; font-size: 2.2rem; margin-bottom: 0.5rem;
-    color: var(--gold); text-shadow: 0 0 18px rgba(255, 215, 0, 0.4);
-  }
-  .section-sub { text-align: center; color: var(--lavender); margin-bottom: 2.5rem; }
-  .divider {
-    height: 4px; border-radius: 4px; max-width: 1100px; margin: 0 auto;
-    background: linear-gradient(90deg, #ff595e, #ff9f1c, #ffca3a, #8ac926, #06d6a0, #1982c4, #6a4c93);
+  section { padding: 5rem 6vw; }
+
+  .section-title {
+    text-align: center;
+    font-size: 2.4rem;
+    margin-bottom: 0.5rem;
   }
 
-  .lore p { max-width: 780px; margin: 0 auto 1.2rem; line-height: 1.8; font-size: 1.05rem; }
-  .lore em { color: var(--pink); }
+  .section-sub {
+    text-align: center;
+    color: #7a6aa8;
+    margin-bottom: 3rem;
+    font-size: 1.1rem;
+  }
 
-  /* ---------- Cards ---------- */
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+  /* ---------- Lore cards ---------- */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.8rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
   .card {
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(199, 125, 255, 0.3);
-    border-radius: 18px; padding: 1.8rem;
-    transition: transform .3s, box-shadow .3s, border-color .3s;
+    background: white;
+    border-radius: 24px;
+    padding: 2rem;
+    box-shadow: 0 8px 30px rgba(167, 139, 250, 0.12);
+    border: 2px solid transparent;
+    transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
   }
+
   .card:hover {
     transform: translateY(-8px);
     border-color: var(--pink);
-    box-shadow: 0 12px 30px rgba(255, 110, 199, 0.25);
+    box-shadow: 0 14px 40px rgba(255, 110, 199, 0.2);
   }
-  .card .icon { font-size: 2.2rem; margin-bottom: 0.8rem; display: block; }
-  .card h3 { color: var(--sky); margin-bottom: 0.6rem; }
-  .card p { line-height: 1.65; font-size: 0.98rem; }
 
-  /* ---------- Oracle ---------- */
-  .oracle-box {
+  .card .icon { font-size: 2.6rem; margin-bottom: 1rem; display: block; }
+
+  .card h3 { font-size: 1.35rem; margin-bottom: 0.6rem; }
+
+  .card p { color: #5b4a86; line-height: 1.6; }
+
+  /* ---------- Rainbow banner ---------- */
+  .banner {
+    background: linear-gradient(90deg, var(--pink), var(--peach), var(--yellow), var(--mint), var(--blue), var(--purple));
+    background-size: 400% auto;
+    animation: shimmer 10s linear infinite;
     text-align: center;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 215, 0, 0.4);
-    border-radius: 22px; padding: 3rem 1.5rem;
+    padding: 3.5rem 6vw;
+    color: white;
   }
-  #oracleText {
-    display: block; min-height: 3.5rem; margin-top: 1.5rem;
-    font-size: 1.3rem; font-style: italic; color: var(--gold);
+
+  .banner h2 { font-size: 2rem; text-shadow: 0 2px 12px rgba(0,0,0,0.15); }
+
+  /* ---------- Facts ---------- */
+  .facts { background: linear-gradient(180deg, #fff, #f7f2ff); }
+
+  .fact-list {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
   }
-  .pop { animation: pop .5s ease; }
-  @keyframes pop {
-    0% { transform: scale(0.7); opacity: 0; }
-    100% { transform: scale(1); opacity: 1; }
+
+  .fact {
+    display: flex;
+    gap: 1.2rem;
+    align-items: flex-start;
+    background: white;
+    border-radius: 18px;
+    padding: 1.4rem 1.8rem;
+    box-shadow: 0 4px 18px rgba(167, 139, 250, 0.1);
   }
+
+  .fact-num {
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--purple), var(--pink));
+    color: white;
+    font-family: 'Baloo 2', cursive;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .fact p { line-height: 1.6; padding-top: 0.4rem; }
+
+  /* ---------- Signup ---------- */
+  .signup {
+    text-align: center;
+    background: linear-gradient(160deg, #ede9fe, #fce7f3);
+  }
+
+  .signup-form {
+    display: flex;
+    gap: 0.8rem;
+    max-width: 460px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .signup-form input {
+    flex: 1;
+    min-width: 220px;
+    padding: 0.9rem 1.4rem;
+    border-radius: 999px;
+    border: 2px solid var(--purple);
+    font-family: inherit;
+    font-size: 1rem;
+    outline: none;
+  }
+
+  .signup-form input:focus { border-color: var(--pink); }
+
+  #signup-msg { margin-top: 1rem; font-weight: 600; color: var(--purple); min-height: 1.5em; }
 
   /* ---------- Footer ---------- */
   footer {
-    position: relative; z-index: 1; text-align: center;
-    padding: 2.5rem 1.5rem; color: var(--lavender);
-    border-top: 1px solid rgba(199, 125, 255, 0.25);
+    text-align: center;
+    padding: 2.5rem 6vw;
+    background: var(--dark);
+    color: #d8ccf5;
   }
-  footer p { margin: 0.3rem 0; }
 
-  /* ---------- Sparkles & reveal ---------- */
-  .sparkle {
-    position: fixed; pointer-events: none; z-index: 9999;
-    font-size: 1.2rem;
-    animation: sparkleFloat 1s ease-out forwards;
+  footer .rainbow-bar {
+    height: 6px;
+    background: linear-gradient(90deg, var(--pink), var(--peach), var(--yellow), var(--mint), var(--blue), var(--purple));
+    border-radius: 3px;
+    margin-bottom: 1.8rem;
   }
-  @keyframes sparkleFloat {
-    0%   { transform: translate(-50%, -50%) scale(0); opacity: 1; }
-    100% { transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% - 70px)) scale(1.4); opacity: 0; }
-  }
-  .reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s, transform .7s; }
-  .reveal.visible { opacity: 1; transform: translateY(0); }
 
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; }
-    .reveal { opacity: 1; transform: none; }
+  @media (max-width: 640px) {
+    nav ul { gap: 1rem; font-size: 0.9rem; }
+    .btn-secondary { margin-left: 0; margin-top: 0.8rem; }
   }
 </style>
 </head>
 <body>
 
-<div class="stars"></div>
-
 <nav>
-  <div class="logo">🦄 <span>Unicornia</span></div>
+  <a href="#" class="logo">🦄 Unicornia</a>
   <ul>
-    <li><a href="#legend">The Legend</a></li>
-    <li><a href="#facts">Fun Facts</a></li>
-    <li><a href="#kinds">Kinds of Unicorns</a></li>
-    <li><a href="#oracle">Magic Oracle</a></li>
+    <li><a href="#lore">Lore</a></li>
+    <li><a href="#species">Species</a></li>
+    <li><a href="#facts">Facts</a></li>
+    <li><a href="#signup">Join</a></li>
   </ul>
 </nav>
 
-<header class="hero">
-  <div class="hero-unicorn">🦄</div>
-  <h1>Unicornia</h1>
-  <p class="tagline">Welcome to the most magical corner of the internet — a shrine to horned horses, rainbows, and wonder.</p>
-  <div>
-    <a href="#legend" class="btn">Explore the Magic</a>
-    <a href="#oracle" class="btn btn-alt">✨ Summon a Blessing</a>
-  </div>
+<header class="hero" id="hero">
+  <span class="hero-emoji">🦄</span>
+  <h1>Welcome to the World of <span class="rainbow-text">Unicorns</span></h1>
+  <p>Majestic, mythical, and endlessly sparkly. Discover the legends, lore, and light-hearted wonder of the world's most famous magical creature.</p>
+  <a href="#lore" class="btn btn-primary">Explore the Magic</a>
+  <a href="#facts" class="btn btn-secondary">Fun Facts</a>
 </header>
 
-<div class="divider"></div>
-
-<section id="legend" class="lore reveal">
-  <h2>📜 The Legend</h2>
-  <p class="section-sub">One horn. Two thousand years of mystery.</p>
-  <p>Unicorns are among the oldest creatures in human imagination. Ancient Greek writers described
-  one-horned beasts roaming the wilds of India as early as the <em>4th century BC</em>, and medieval
-  bestiaries painted them as fierce, untamable creatures of pure white — so powerful that no hunter
-  could catch one.</p>
-  <p>Legend says only a <em>maiden</em> could tame a unicorn: the wild beast would lay its head in her
-  lap, and only then would it surrender. That's why the unicorn became a symbol of purity, grace, and
-  impossible things made real.</p>
-  <p>From the royal coat of arms of Scotland to two breathtaking medieval tapestries that still survive
-  today, the unicorn has galloped through history — and it's not slowing down.</p>
-</section>
-
-<div class="divider"></div>
-
-<section id="facts" class="reveal">
-  <h2>✨ Fun Facts</h2>
-  <p class="section-sub">True magic, no glitter required.</p>
-  <div class="grid">
-    <div class="card"><span class="icon">🏴󠁧󠁢󠁳󠁣󠁴󠁿</span><h3>Scotland's National Animal</h3>
-      <p>Scotland chose the unicorn as its national animal in the 15th century — a creature so pure and fierce it could never be tamed. It still stands beside the lion on the royal coat of arms.</p></div>
-    <div class="card"><span class="icon">📜</span><h3>Very Old Gossip</h3>
-      <p>The earliest written unicorn descriptions come from ancient Greek authors around 400 BC, describing one-horned wild asses said to live in distant India.</p></div>
-    <div class="card"><span class="icon">🎉</span><h3>National Unicorn Day</h3>
-      <p>April 9th is officially National Unicorn Day. Celebrate by believing one impossible thing.</p></div>
-    <div class="card"><span class="icon">🧪</span><h3>The Great Horn Scam</h3>
-      <p>Medieval kings paid fortunes for "alicorn" horns, believed to cure poison. Narwhal tusks were sold as genuine — the world's first great unicorn scam.</p></div>
-    <div class="card"><span class="icon">🔤</span><h3>It's All in the Name</h3>
-      <p>"Unicorn" comes from the Latin <em>unicornis</em>: <em>uni-</em> (one) + <em>cornu</em> (horn). Simple, elegant, one-horned.</p></div>
-    <div class="card"><span class="icon">🧵</span><h3>Famous Tapestries</h3>
-      <p>Two medieval unicorn tapestries survive: <em>The Lady and the Unicorn</em> in Paris and <em>The Unicorn Is in Captivity</em> in New York. Hunt for the hidden secrets woven into them.</p></div>
+<section id="lore">
+  <h2 class="section-title">✨ Legend & Lore</h2>
+  <p class="section-sub">Thousands of years of sparkle across every culture on Earth</p>
+  <div class="card-grid">
+    <div class="card">
+      <span class="icon">📜</span>
+      <h3>Ancient Roots</h3>
+      <p>Unicorn-like creatures appear in ancient texts, from Greek natural histories to the earliest surviving cuneiform writings — making them one of mythology's oldest residents.</p>
+    </div>
+    <div class="card">
+      <span class="icon">🏰</span>
+      <h3>Medieval Tales</h3>
+      <p>In medievalEurope, the unicorn was a symbol of purity and grace, said to be tameable only by maidens and to gallop fearlessly through thorny forests.</p>
+    </div>
+    <div class="card">
+      <span class="icon">🌈</span>
+      <h3>The Rainbow Legend</h3>
+      <p>According to legend, unicorns paint the sky with rainbows — brushing their manes across the heavens at dawn to scatter colors over the world.</p>
+    </div>
   </div>
 </section>
 
-<div class="divider"></div>
+<div class="banner">
+  <h2>"Believe in magic, and magic believes in you." 🌟</h2>
+</div>
 
-<section id="kinds" class="reveal">
-  <h2>🌈 Kinds of Unicorns</h2>
-  <p class="section-sub">A field guide to the horned family.</p>
-  <div class="grid">
-    <div class="card"><span class="icon">🦁</span><h3>Karkadann</h3>
-      <p>The fierce unicorn of Persian legend — a swashbuckling beast said to challenge elephants and fear nothing. The "original" ancestor of many unicorn tales.</p></div>
-    <div class="card"><span class="icon">🏛️</span><h3>Monoceros</h3>
-      <p>Ancient Greece's "one-horned one," described by classical writers as a fast, aggressive wild beast of India. Science borrowed its name for a constellation.</p></div>
-    <div class="card"><span class="icon">🐉</span><h3>Qilin (Kirin)</h3>
-      <p>East Asia's gentle, horned sage, often translated as "unicorn." Said to appear only where peace is coming, and never to step on grass.</p></div>
-    <div class="card"><span class="icon">🪽</span><h3>Alicorn</h3>
-      <p>The modern favorite: unicorn meets pegasus. Wings <em>and</em> horn — because magic should never choose just one superpower.</p></div>
+<section id="species">
+  <h2 class="section-title">🗺️ Unicorn Cousins Around the World</h2>
+  <p class="section-sub">The unicorn family tree is bigger than you think</p>
+  <div class="card-grid">
+    <div class="card">
+      <span class="icon">🦄</span>
+      <h3>European Unicorn</h3>
+      <p>The classic single-horned white stallion of European folklore, symbolizing purity, innocence, and power.</p>
+    </div>
+    <div class="card">
+      <span class="icon">🐉</span>
+      <h3>Qilin (China)</h3>
+      <p>A gentle, scaly horned beast that walks without stepping on grass, appearing only in times of peace and prosperity.</p>
+    </div>
+    <div class="card">
+      <span class="icon">🦌</span>
+      <h3>Kirin (Japan)</h3>
+      <p>A sacred creature of wind and lightning, said to appear before the birth of great and noble figures.</p>
+    </div>
+    <div class="card">
+      <span class="icon">🐐</span>
+      <h3>Monoceros</h3>
+      <p>The "one-horned" beast described by ancient Greek writers — part unicorn, part sea-goat, all mystery.</p>
+    </div>
   </div>
 </section>
 
-<div class="divider"></div>
-
-<section id="oracle" class="reveal">
-  <h2>🔮 The Magic Oracle</h2>
-  <p class="section-sub">Ask the unicorns for a blessing.</p>
-  <div class="oracle-box">
-    <button class="btn" onclick="summon()">✨ Summon Wisdom ✨</button>
-    <span id="oracleText">The unicorns are listening...</span>
+<section class="facts" id="facts">
+  <h2 class="section-title">💫 Sparkling Fun Facts</h2>
+  <p class="section-sub">Because every unicorn deserves a little trivia</p>
+  <div class="fact-list">
+    <div class="fact"><div class="fact-num">1</div><p>Unicorns have been on coins and national emblems for centuries — including Scotland's royal coat of arms, where the unicorn serves as the supporter on the left.</p></div>
+    <div class="fact"><div class="fact-num">2</div><p>The word "unicorn" comes from the Latin <em>unicornis</em>, meaning "one-horn."</p></div>
+    <div class="fact"><div class="fact-num">3</div><p>Narwhal tusks were sold in medieval times as "unicorn horns" — sometimes for prices fit for royalty.</p></div>
+    <div class="fact"><div class="fact-num">4</div><p>Legend says a unicorn's horn, or "alicorn," was said to purify water and neutralize poison.</p></div>
+    <div class="fact"><div class="fact-num">5</div><p>In modern times, National Unicorn Day is celebrated every April 9th. Mark your calendars! 📅</p></div>
   </div>
+</section>
+
+<section class="signup" id="signup">
+  <h2 class="section-title">🌈 Join the Herd</h2>
+  <p class="section-sub">Get weekly doses of unicorn wonder, delivered straight to your inbox</p>
+  <form class="signup-form" onsubmit="return handleSignup(event)">
+    <input type="email" placeholder="you@rainbowmail.com" required>
+    <button type="submit" class="btn btn-primary">Galaxy Go! ✨</button>
+  </form>
+  <p id="signup-msg"></p>
 </section>
 
 <footer>
-  <p>Made with ✨ and pure magic · Unicornia © 2025</p>
-  <p>No unicorns were harmed in the making of this website. They wouldn't stay still long enough to check.</p>
+  <div class="rainbow-bar"></div>
+  <p>Made with 💜 and a sprinkle of stardust · Unicornia © 2025</p>
+  <p style="margin-top:0.5rem; font-size:0.9rem;">No unicorns were harmed in the making of this website.</p>
 </footer>
 
 <script>
-  /* ---------- Twinkling starfield ---------- */
-  const starField = document.querySelector('.stars');
-  for (let i = 0; i < 90; i++) {
-    const star = document.createElement('span');
-    star.style.left = Math.random() * 100 + '%';
-    star.style.top = Math.random() * 100 + '%';
-    star.style.animationDelay = (Math.random() * 3) + 's';
-    star.style.setProperty('--size', (Math.random() * 2 + 1) + 'px');
-    starField.appendChild(star);
+  // Scatter twinkling sparkles across the hero
+  const hero = document.getElementById('hero');
+  const symbols = ['✨', '⭐', '💫', '🌟'];
+  for (let i = 0; i < 18; i++) {
+    const s = document.createElement('span');
+    s.className = 'sparkle';
+    s.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top = Math.random() * 100 + '%';
+    s.style.fontSize = (12 + Math.random() * 22) + 'px';
+    s.style.animationDelay = (Math.random() * 2.5) + 's';
+    hero.appendChild(s);
   }
 
-  /* ---------- Click sparkles ---------- */
-  const sparkles = ['✨', '⭐', '💖', '🌟'];
-  document.addEventListener('click', e => {
-    for (let i = 0; i < 3; i++) {
-      const s = document.createElement('div');
-      s.className = 'sparkle';
-      s.textContent = sparkles[Math.floor(Math.random() * sparkles.length)];
-      s.style.left = e.clientX + 'px';
-      s.style.top = e.clientY + 'px';
-      s.style.setProperty('--dx', (Math.random() * 80 - 40) + 'px');
-      s.style.animationDelay = (i * 0.08) + 's';
-      document.body.appendChild(s);
-      setTimeout(() => s.remove(), 1400);
-    }
-  });
-
-  /* ---------- Magic Oracle ---------- */
-  const oracles = [
-    "A rainbow just arched over your path — good fortune follows. 🌈",
-    "The unicorns say: drink water and be kind to yourself today. 💧",
-    "Your inner sparkle is unstoppable. Keep shining. ✨",
-    "A magical friend is closer than you think. 🦄",
-    "Your lucky color today is lavender. Wear it proudly. 💜",
-    "The horn of magic points toward adventure — say yes to something new. 🌟",
-    "Somewhere, a unicorn is thinking about you. It's a good unicorn. 💖",
-    "Believe in one impossible thing today. 🌠",
-    "Trouble can't pass through you — you glow too brightly. ✨",
-    "Today is a perfect day for riding rainbows. 🌈",
-    "The moon noticed your kindness and took notes. 🌙",
-    "Pure heart detected. Access to magic: granted. 🔓"
-  ];
-
-  function summon() {
-    const box = document.getElementById('oracleText');
-    box.classList.remove('pop');
-    void box.offsetWidth; // restart animation
-    box.textContent = oracles[Math.floor(Math.random() * oracles.length)];
-    box.classList.add('pop');
+  // Fake newsletter handler with a magical confirmation
+  function handleSignup(e) {
+    e.preventDefault();
+    const msg = document.getElementById('signup-msg');
+    msg.textContent = '🦄 Welcome to the herd! Check your inbox for a rainbow.';
+    e.target.reset();
+    return false;
   }
-
-  /* ---------- Scroll reveal ---------- */
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) entry.target.classList.add('visible');
-    });
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 </script>
 
 </body>
 </html>
 ```
 
-**Features included:**
-- 🌌 **Twinkling starfield** background generated with JavaScript
-- ✨ **Click sparkles** — every click anywhere on the page bursts into sparkles
-- 🦄 **Floating, glowing unicorn** with an animated gradient shimmer title
-- 📜 **Lore & facts sections** with real unicorn history (Scotland's national animal, medieval bestiaries, the alicorn scam...)
-- 🔮 **Magic Oracle** — a button that dispenses random unicorn blessings
-- 📱 **Fully responsive** with scroll-reveal animations and `prefers-reduced-motion` support for accessibility
+Here's what makes this site shine:
 
-Want me to add anything — a gallery, a "create your own unicorn" generator, sound effects, or a dark/light "twilight" toggle?
+- **Animated rainbow hero** — a shimmering gradient headline with a floating, bobbing unicorn and JS-generated twinkling sparkles scattered across the sky
+- **Lore section** — cards covering the unicorn's history from ancient texts to medieval tales
+- **Species gallery** — unicorn cousins from world folklore (the qilin, kirin, and monoceros)
+- **Fun facts list** — including the true story about narwhal tusks and National Unicorn Day (April 9th!)
+- **Playful "Join the Herd" signup** with a magical confirmation message
+- **Fully responsive** design with a sticky blur nav, hover effects, and a rainbow footer divider
+
+Just save it as an `.html` file and open it in any browser — no dependencies beyond the Google Fonts. Want me to add anything, like a photo gallery, a unicorn "quiz," or dark mode? 🌈

@@ -152,7 +152,7 @@
       "id": "qwen4-35b-a3b-xhigh",
       "title": "Qwen4-35B-A3B · xhigh",
       "maker": "Alibaba (Qwen)",
-      "date": "2026-12-08",
+      "date": "2026-12-09",
       "page": "entries/qwen4-35b-a3b-xhigh/index.html",
       "variants": [],
       "conditions": {
@@ -160,18 +160,18 @@
         "Interface": "llama-server from llama.cpp b13077 (CUDA 13.5)",
         "Model": "Qwen4-35B-A3B, 35B total / 3B active MoE, plus an n-gram Engram table",
         "Quantization": "UD-Q4_K_XL GGUF, Unsloth (24.7 GB of weights + 11.5 GB Engram)",
-        "Hardware": "RTX 5070 12 GB + 64 GB RAM, Windows 11; experts in RAM with a 5,000 MiB GPU cache, Engram read from SSD on demand, MTP drafting 2 tokens",
+        "Hardware": "RTX 5070 12 GB + 64 GB RAM, Ryzen 5 7600X, Windows 11; experts in RAM with a 5,000 MiB GPU cache, Engram read from SSD on demand, MTP drafting 2 tokens",
         "Context window": "64K tokens",
         "Reasoning effort": "xhigh (the highest of its four levels: xhigh, high, low, off)",
         "Strategy": "One shot: the open prompt, one request"
       },
       "metrics": {
         "requests": 1,
-        "totalSeconds": 1148,
-        "generatedTokens": 8481,
-        "generatedTokensNote": "Reasoning included (12,648 characters of it)",
-        "tokensPerSecond": 7.4,
-        "lines": 336,
+        "totalSeconds": 80,
+        "generatedTokens": 5364,
+        "generatedTokensNote": "Reasoning included (2,687 characters of it)",
+        "tokensPerSecond": 68.7,
+        "lines": 436,
         "failedAttempts": 0
       },
       "steps": [
@@ -180,19 +180,19 @@
           "prompt": "base-prompt.txt",
           "answer": "entries/qwen4-35b-a3b-xhigh/answer.md",
           "reasoning": "entries/qwen4-35b-a3b-xhigh/reasoning.txt",
-          "seconds": 1148,
-          "tokens": 8481,
-          "tokensPerSecond": 7.4,
+          "seconds": 80,
+          "tokens": 5364,
+          "tokensPerSecond": 68.7,
           "finish": "stop"
         }
       ],
       "notes": [
-        "Planned at length before writing: the palette, a starfield, every section and its cards, a rainbow divider, reduced-motion support and a joke for the footer.",
-        "Built “Unicornia”: a night sky with twinkling stars and sparkles on every click, a glowing unicorn over a gradient title, the legend, six fun facts, a field guide to four kinds of unicorn (Karkadann, Monoceros, Qilin, Alicorn) and a Magic Oracle that hands out blessings, with sections fading in as you scroll.",
-        "The facts hold up (Greek accounts from about 400 BC, Scotland's national animal with the right flag this time, narwhal tusks sold as unicorn horn); the one slip is calling the two famous sets of tapestries, of six and seven pieces, “two medieval unicorn tapestries”.",
+        "Measured with the CPU to itself: a sampler logged CPU use every 5 seconds through the run. llama-server took about 47% (some 6 of the 12 threads) and everything else together 2.2% on average, 8.2% at most (the log is in cpu.csv next to the page). The MTP drafts were accepted 80.5% of the time (3,308 of 4,110 tokens).",
+        "Even at xhigh it planned only briefly (one short page of notes): the model decides how much a request deserves, and its card warns it may judge a task simple at any effort. The template did receive the effort, as the system line “Reasoning effort is set to xhigh.”",
+        "Built “Unicornia — All Things Unicorns”: a pastel page with floating stars, three lore cards, a quote, four unicorn cousins (the European unicorn, the qilin, the kirin and the monoceros), five numbered facts and a “Join the Herd” sign-up whose “Galaxy Go!” button answers with a welcome message without sending anything. Its two fonts come from Google Fonts, the page's only outside dependency.",
+        "Slips: it puts unicorns in “the earliest surviving cuneiform writings”, makes the monoceros “part sea-goat”, gives the Japanese kirin wind and lightning, and runs two words together in “medievalEurope”.",
         "The page is taken verbatim from the single ```html block in its answer.",
-        "It decoded at 7.4 tokens/s: another agent was rendering images on the same CPU, which holds the experts, during the run. Earlier the same setup reached 25.4 tokens/s at effort high, where it barely reasoned and wrote a 288-line pastel page in 115 s.",
-        "LM Studio's runtime 2.82.0 could not load the model (unknown “qwen4” pre-tokenizer), so it ran on llama.cpp b13077."
+        "This replaces a run of 8 December at the same effort, made while another agent was rendering images on the same CPU, which holds the experts: 7.4 tokens/s, 8,481 tokens in 19 min 8 s and a night-sky page. LM Studio's runtime 2.82.0 could not load the model (unknown “qwen4” pre-tokenizer), so both ran on llama.cpp b13077."
       ]
     }
   ]

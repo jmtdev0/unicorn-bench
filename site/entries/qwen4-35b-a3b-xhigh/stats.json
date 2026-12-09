@@ -1,13 +1,16 @@
 {
   "effort": "xhigh",
-  "wall_seconds": 1148,
+  "wall_seconds": 80,
   "prompt_tokens": 31,
-  "generated_tokens": 8481,
-  "tokens_per_second": 7.4,
-  "prompt_per_second": 29.5,
+  "generated_tokens": 5364,
+  "tokens_per_second": 68.7,
+  "prompt_per_second": 16.3,
   "finish": "stop",
-  "reasoning_chars": 12648,
-  "answer_chars": 14928,
+  "reasoning_chars": 2687,
+  "answer_chars": 13641,
   "html_blocks": 1,
-  "page_lines": 336
+  "page_lines": 436,
+  "draft_tokens": 4110,
+  "draft_accepted": 3308,
+  "draft_acceptance": 0.805
 }
